@@ -1,0 +1,12 @@
+baseline_packages:
+  - curl
+  - vim
+  - git
+
+disallowed_packages:
+  - telnet
+  - ftp
+
+allowed_ports:
+  - 22
+  - 80

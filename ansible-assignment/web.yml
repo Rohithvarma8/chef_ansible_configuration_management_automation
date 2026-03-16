@@ -1,0 +1,6 @@
+---
+- name: Deploy Web Server
+  hosts: servers
+  become: yes
+  roles:
+    - webserver

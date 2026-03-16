@@ -1,0 +1,5 @@
+[web]
+web1 ansible_host=127.0.0.1 ansible_port=2222 ansible_user=vagrant ansible_ssh_private_key_file=/Users/rohithvarmadatla/Desktop/ansible-assignment/.vagrant/machines/web/virtualbox/private_key ansible_ssh_common_args='-o StrictHostKeyChecking=no'
+
+[db]
+db1 ansible_host=127.0.0.1 ansible_port=2200 ansible_user=vagrant ansible_ssh_private_key_file=/Users/rohithvarmadatla/Desktop/ansible-assignment/.vagrant/machines/db/virtualbox/private_key ansible_ssh_common_args='-o StrictHostKeyChecking=no'

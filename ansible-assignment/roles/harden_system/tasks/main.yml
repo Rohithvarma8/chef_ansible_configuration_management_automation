@@ -1,0 +1,52 @@
+---
+- name: Install baseline packages
+  apt:
+    name: "{{ baseline_packages }}"
+    state: present
+    update_cache: yes
+
+- name: Remove disallowed packages
+  apt:
+    name: "{{ disallowed_packages }}"
+    state: absent
+
+- name: Deploy sshd configuration
+  template:
+    src: sshd_config.j2
+    dest: /etc/ssh/sshd_config
+    owner: root
+    group: root
+    mode: '0600'
+  notify: Restart SSH
+
+- name: Ensure SSH service is running and enabled
+  service:
+    name: ssh
+    state: started
+    enabled: yes
+
+- name: Install UFW
+  apt:
+    name: ufw
+    state: present
+
+- name: Allow required ports
+  ufw:
+    rule: allow
+    port: "{{ item }}"
+  loop: "{{ allowed_ports }}"
+
+- name: Enable UFW
+  ufw:
+    state: enabled
+
+- name: Enforce password policy
+  lineinfile:
+    path: /etc/pam.d/common-password
+    regexp: '^password.*pam_pwquality.so'
+    line: 'password requisite pam_pwquality.so retry=3 minlen=8'
+
+- name: Deploy MOTD banner
+  template:
+    src: motd.j2
+    dest: /etc/motd

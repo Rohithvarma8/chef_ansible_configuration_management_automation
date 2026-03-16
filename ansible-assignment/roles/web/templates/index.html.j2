@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Two Tier App</title>
+</head>
+<body>
+    <h1>Two-Tier Application Deployment</h1>
+    <p>Web Server: {{ inventory_hostname }}</p>
+    <p>Database Host: {{ groups['db'][0] }}</p>
+    <p>Database Name: {{ db_name }}</p>
+    <p>Database User: {{ db_user }}</p>
+</body>
+</html>

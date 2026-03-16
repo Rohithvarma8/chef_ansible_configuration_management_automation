@@ -1,0 +1,6 @@
+---
+- name: Harden System
+  hosts: servers
+  become: yes
+  roles:
+    - harden_system

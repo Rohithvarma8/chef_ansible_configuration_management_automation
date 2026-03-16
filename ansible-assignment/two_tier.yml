@@ -1,0 +1,16 @@
+---
+- name: Configure Database Server
+  hosts: db
+  become: yes
+  vars_files:
+    - group_vars/vault.yml
+  roles:
+    - db
+
+- name: Configure Web Server
+  hosts: web
+  become: yes
+  vars_files:
+    - group_vars/vault.yml
+  roles:
+    - web

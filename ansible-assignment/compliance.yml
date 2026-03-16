@@ -1,0 +1,35 @@
+---
+- name: Compliance Check - Web Server
+  hosts: web
+  become: true
+  tasks:
+
+    - name: Ensure devops user exists
+      ansible.builtin.user:
+        name: devops
+        state: present
+
+    - name: Ensure Apache is installed
+      ansible.builtin.apt:
+        name: apache2
+        state: present
+
+    - name: Ensure Apache is running
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: true
+- name: Compliance Check - Database Server
+  hosts: db
+  become: yes
+  tasks:
+    - name: Ensure PostgreSQL is installed
+      apt:
+        name: postgresql
+        state: present
+
+    - name: Ensure PostgreSQL is running
+      service:
+        name: postgresql
+        state: started
+        enabled: yes
